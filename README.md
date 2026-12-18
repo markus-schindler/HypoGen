@@ -79,6 +79,26 @@ COLLECTION_NAME=scientific_papers
    - **Falsification Analysis**
    - **Design of Experiment (DoE)**
 
+
+## Example Output
+
+```text
+=== FACTS ===
+- High temperature hydrogen storage is possible using metal hydrides.
+- Catalytic efficiency depends on surface area and temperature.
+...
+
+=== HYPOTHESIS ===
+Increased temperature will enhance hydrogen absorption rates in X material by increasing...
+
+=== CONTRADICTIONS ===
+- Previous study (Smith et al.) suggests that at T > 500K, the stability decreases...
+
+=== DoE ===
+1. Vary Temperature from 300K to 600K.
+2. Measure absorption rate using gas chromatography.
+...
+```
 ## Project Structure
 ```text
 ├── ChromaDB/           # Local persistence directory for vector store

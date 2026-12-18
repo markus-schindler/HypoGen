@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hypogen"
+version = "0.1.0"
+description = "Autonomous Scientific Hypothesis Generation Agent"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Markus Schindler", email = "schindlerdrmarkus@gmail.com" }]
+dependencies = [
+    "langchain>=0.1",
+    "langchain-ollama>=0.1",
+    "langchain-chroma>=0.1",
+    "langgraph>=0.0.10",
+    "pypdf>=4.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+hypogen = "HypoGen:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

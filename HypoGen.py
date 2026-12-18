@@ -1,7 +1,8 @@
-#/usr/bin/python
+#!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-"""HypoGen.py: Agent using RAG for hypothesis generation based on scientific data.
+"""
+HypoGen.py: Agent using RAG for hypothesis generation based on scientific data.
 
 The script loads the pdf or text data, create a vector database and analyzes the
 findings and creates a hypothesis. This is refined checking on contradiction.
@@ -63,11 +64,11 @@ class HypoGenConfig:
     def __init__(self):
         # Load config parameters from .env file
         load_dotenv()
-        self.llm_model = os.getenv("LLM")
-        self.llm_embedding_model = os.getenv("LLM_EMBEDDING")
-        self.retriever_k = os.getenv("RETRIEVER_K")
-        self.retriever_fetch_k = os.getenv("RETRIEVER_FETCH_K")
-        self.collection_name = os.getenv("COLLECTION_NAME")
+        self.llm_model = os.getenv("LLM", "llama3")
+        self.llm_embedding_model = os.getenv("LLM_EMBEDDING", "nomic-embed-text")
+        self.retriever_k = int(os.getenv("RETRIEVER_K", "5"))
+        self.retriever_fetch_k = int(os.getenv("RETRIEVER_FETCH_K", "20"))
+        self.collection_name = os.getenv("COLLECTION_NAME", "scientific_papers")
 
 # ---------------- #
 # Main agent class #
